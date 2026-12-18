@@ -1,0 +1,22 @@
+{
+  "name": "tempo",
+  "version": "1.0.0",
+  "description": "Employee time tracking and shift management",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix dashboard run dev",
+    "build": "npm --prefix backend run build && npm --prefix dashboard run build",
+    "test": "npm --prefix backend test && npm --prefix mobile test",
+    "lint": "npm --prefix backend run lint && npm --prefix dashboard run lint && npm --prefix mobile run lint",
+    "typecheck": "tsc --noEmit && npm --prefix backend run typecheck && npm --prefix dashboard run typecheck && npm --prefix mobile run typecheck",
+    "seed": "bash supabase/seed.sh",
+    "integration": "node --experimental-strip-types scripts/integration.ts",
+    "local": "bash scripts/local.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "supabase": "^3.7.0",
+    "typescript": "^7.1.2"
+  }
+}
