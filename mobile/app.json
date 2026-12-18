@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Tempo",
+    "icon": "./assets/icon.png",
+    "slug": "tempo-work",
+    "scheme": "tempowork",
+    "version": "1.0.0",
+    "platforms": ["android", "ios"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.tempowork.mobile",
+      "supportsTablet": true
+    },
+    "android": { "package": "com.tempowork.mobile" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose your profile photo for Tempo.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

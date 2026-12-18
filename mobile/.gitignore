@@ -1,0 +1,9 @@
+android/
+ios/
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+credentials.json
