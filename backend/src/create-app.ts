@@ -1,3 +1,5 @@
+import { describe, registerDocs } from "./openapi.js";
+import { z } from "zod";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { STATUS_CODES } from "node:http";
@@ -7,8 +9,7 @@ import { adminRoutes, employeeRoutes } from "./routes.js";
 import { ApiError, authenticate, requireManager } from "./supabase.js";
 import type { Config } from "./config.js";
 
-export function createApp(config: Config, logger = true) {
-  const app = Fastify({ logger });
+export function createApp(config: Config, app = Fastify()) {
   app.register(cors, {
     origin: config.CORS_ORIGINS,
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
@@ -37,15 +38,21 @@ export function createApp(config: Config, logger = true) {
       message = STATUS_CODES[statusCode] ?? "Invalid request";
     }
     if (statusCode >= 500) req.log.error({ err: error }, "Request failed");
-    reply
-      .code(statusCode)
-      .send({
-        statusCode,
-        error: STATUS_CODES[statusCode] ?? "Error",
-        message,
-      });
+    reply.code(statusCode).send({
+      statusCode,
+      error: STATUS_CODES[statusCode] ?? "Error",
+      message,
+    });
   });
-  app.get("/health", async () => ({ status: "ok" }));
+  registerDocs(app);
+  app.get(
+    "/health",
+    describe("System", "Check API health", {
+      access: "public",
+      result: z.object({ status: z.literal("ok") }),
+    }),
+    async () => ({ status: "ok" }),
+  );
   authRoutes(app, config);
   app.register(async (authenticated) => {
     authenticated.decorateRequest("db");

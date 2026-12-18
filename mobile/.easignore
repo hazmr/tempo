@@ -1,0 +1,9 @@
+/*
+!/mobile/
+/mobile/node_modules/
+/mobile/.expo/
+/mobile/dist/
+/mobile/.env*
+/mobile/*.keystore
+/mobile/credentials.json
+/mobile/google-services.json

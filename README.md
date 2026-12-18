@@ -40,7 +40,7 @@ npm run local -- dashboard
 cd mobile && cp -n .env.example .env && npx expo start --go
 ```
 
-Open http://localhost:5173. The API listens on port 3001. For an Android emulator, set `EXPO_PUBLIC_API_URL=http://10.0.2.2:3001` in mobile/.env before starting Expo. On a phone use a reachable host. For local avatars, allow the phone to reach port 54321 as well. See the [device guide](mobile/README.md) for development builds and push credentials. Use test data on a trusted network.
+Open http://localhost:5173. Explore the API in [Scalar](http://localhost:3001/docs) or download the [OpenAPI document](http://localhost:3001/openapi.json). For an Android emulator, set `EXPO_PUBLIC_API_URL=http://10.0.2.2:3001` in mobile/.env before starting Expo. On a phone use a reachable host. For local avatars, allow the phone to reach port 54321 as well. See the [device guide](mobile/README.md) for development builds and push credentials. Use test data on a trusted network.
 
 ## Hosted Supabase
 

@@ -1,5 +1,7 @@
 # Tempo HTTP API
 
+Open [Scalar](http://localhost:3001/docs) to try requests or import the [OpenAPI 3.1 document](http://localhost:3001/openapi.json) into your API client. Both endpoints are public. Run `POST /auth/login`, paste the returned `access_token` into Scalar’s bearer authentication field, then try `GET /auth/me`. Requests affect the configured environment. Use a test account.
+
 Use http://localhost:3001 locally. Send JSON and an `Authorization: Bearer <access_token>` header except on public routes. Identifiers are UUIDs. Dates use YYYY-MM-DD in UTC. Timestamps require an ISO 8601 offset. Successful actions return a message unless a result is listed. Errors contain statusCode, error and message. Invalid input returns 400, invalid sessions 401, denied access 403, missing single rows 404 and conflicting attendance states 409.
 
 ## Public

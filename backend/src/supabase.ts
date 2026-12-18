@@ -62,7 +62,7 @@ export function unwrap<T>(response: Result<T>): T {
 
 export const profileFields =
   "id,name,role,weekly_target_hours,avatar_url,notifications";
-const profile = z.object({
+export const profile = z.object({
   id: z.uuid(),
   name: z.string(),
   role: z.enum(["admin", "manager", "employee"]),

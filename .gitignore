@@ -12,3 +12,5 @@ google-services.json
 *.p8
 *.jks
 /.local-only/
+
+.vercel/

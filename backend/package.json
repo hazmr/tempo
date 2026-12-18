@@ -14,11 +14,13 @@
   "type": "module",
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@scalar/fastify-api-reference": "^1.88.2",
     "@supabase/supabase-js": "^2.120.1",
     "dotenv": "^18.0.10",
     "expo-server-sdk": "^8.0.0",
     "fastify": "^5.12.10",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "zod-openapi": "^6.0.3"
   },
   "private": true,
   "devDependencies": {

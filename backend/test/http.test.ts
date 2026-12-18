@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { randomUUID } from "node:crypto";
-import { createApp } from "../src/app.js";
+import { createApp } from "../src/create-app.js";
 import { environment } from "../src/config.js";
 
 function jwt(role: string) {
@@ -77,7 +77,6 @@ test("Fastify authorization, validation and Supabase request contract", async (t
       SUPABASE_URL: "http://127.0.0.1:" + address.port,
       SUPABASE_PUBLISHABLE_KEY: "test",
     }),
-    false,
   );
   t.after(() => app.close());
   await t.test("missing and invalid bearer tokens are rejected", async () => {
@@ -217,5 +216,47 @@ test("Fastify authorization, validation and Supabase request contract", async (t
         note: options.payload.correction_note,
       });
     },
+  );
+});
+
+test("Scalar serves the public OpenAPI contract for all Tempo operations", async (t) => {
+  const app = createApp(
+    environment.parse({
+      SUPABASE_URL: "http://127.0.0.1",
+      SUPABASE_PUBLISHABLE_KEY: "test",
+    }),
+  );
+  t.after(() => app.close());
+  const redirect = await app.inject("/docs");
+  assert.equal(redirect.headers.location, "/docs/");
+  const page = await app.inject("/docs/");
+  assert.equal(page.statusCode, 200);
+  assert.match(page.body, /Tempo API Reference/);
+  assert.match(page.body, /\/openapi\.json/);
+
+  const response = await app.inject("/openapi.json");
+  assert.equal(response.statusCode, 200);
+  const { openapi, paths, components } = response.json();
+  assert.equal(openapi, "3.1.0");
+  assert.equal(components.securitySchemes.bearerAuth.scheme, "bearer");
+  assert.equal(
+    Object.values(paths as Record<string, object>).flatMap(Object.keys).length,
+    25,
+  );
+  assert.deepEqual(paths["/auth/login"].post.security, []);
+  assert.equal(paths["/auth/login"].post.requestBody.required, true);
+  assert.deepEqual(paths["/auth/me"].get.security, [{ bearerAuth: [] }]);
+  const edit = paths["/shifts/{id}"].patch;
+  assert.ok(edit.responses[403]);
+  assert.equal(edit.parameters[0].in, "path");
+  assert.equal(edit.parameters[0].schema.format, "uuid");
+  const report = paths["/reports/export"].get;
+  assert.ok(report.responses[200].content["text/csv"]);
+  assert.deepEqual(
+    report.parameters
+      .filter((p: { required?: boolean }) => p.required)
+      .map((p: { name: string }) => p.name)
+      .sort(),
+    ["from", "to"],
   );
 });
